@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reminder App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>🔔 My Reminders</h1>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats">
+      <div class="stat-box"><span id="count-total">0</span><label>Total</label></div>
+      <div class="stat-box"><span id="count-today">0</span><label>Today</label></div>
+      <div class="stat-box"><span id="count-overdue">0</span><label>Overdue</label></div>
+      <div class="stat-box"><span id="count-done">0</span><label>Done</label></div>
+    </div>
+
+    <!-- Add reminder form -->
+    <div class="form-card">
+      <h2>Add a Reminder</h2>
+      <input type="text" id="f-title" placeholder="Title (e.g. Doctor appointment)" />
+      <textarea id="f-notes" placeholder="Notes (optional)"></textarea>
+      <div class="form-row">
+        <input type="datetime-local" id="f-datetime" />
+        <select id="f-category">
+          <option value="personal">Personal</option>
+          <option value="work">Work</option>
+          <option value="health">Health</option>
+          <option value="finance">Finance</option>
+        </select>
+        <select id="f-priority">
+          <option value="medium">Medium priority</option>
+          <option value="high">High priority</option>
+          <option value="low">Low priority</option>
+        </select>
+      </div>
+      <button onclick="addReminder()">+ Save Reminder</button>
+    </div>
+
+    <!-- Search and filter -->
+    <div class="form-row">
+      <input type="text" id="search" placeholder="Search..." oninput="renderList()" />
+      <select id="filter-cat" onchange="renderList()">
+        <option value="">All categories</option>
+        <option value="personal">Personal</option>
+        <option value="work">Work</option>
+        <option value="health">Health</option>
+        <option value="finance">Finance</option>
+      </select>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('all', this)">All</button>
+      <button class="tab" onclick="switchTab('today', this)">Today</button>
+      <button class="tab" onclick="switchTab('upcoming', this)">Upcoming</button>
+      <button class="tab" onclick="switchTab('done', this)">Completed</button>
+    </div>
+
+    <!-- Reminder list -->
+    <div id="reminder-list"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
